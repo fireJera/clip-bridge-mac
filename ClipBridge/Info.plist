@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Basic Bundle Information -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.clipbridge.app</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>ClipBridge</string>
+    <key>CFBundleDisplayName</key>
+    <string>ClipBridge</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+
+    <!-- Human Readable Copyright -->
+    <key>NSHumanReadableCopyright</key>
+    <string>Copyright © 2026 ClipBridge. All rights reserved.</string>
+
+    <!-- Application is Menu Bar Only (No Dock Icon) -->
+    <key>LSUIElement</key>
+    <true/>
+
+    <!-- Principal Class -->
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+
+    <!-- Privacy - Clipboard Usage Description -->
+    <key>NSPasteboardUsageDescription</key>
+    <string>ClipBridge needs access to your clipboard to save and manage your copy history. The clipboard data is stored locally on your device and is never transmitted or shared.</string>
+
+    <!-- Privacy - File Access (for database storage) -->
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>ClipBridge needs access to save your clipboard history database in your Documents folder.</string>
+
+    <!-- Privacy - Network (disabled - no network access) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+
+    <!-- App Category -->
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+
+    <!-- Disable App Nap (for clipboard monitoring) -->
+    <key>NSSupportsAutomaticTermination</key>
+    <false/>
+    <key>NSSupportsSuddenTermination</key>
+    <false/>
+
+    <!-- Bundle Icon File (will be set when icon is added) -->
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+</dict>
+</plist>
