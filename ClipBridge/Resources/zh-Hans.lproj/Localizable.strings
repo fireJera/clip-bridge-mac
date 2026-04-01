@@ -1,0 +1,148 @@
+/*
+  Localizable.strings (Simplified Chinese)
+  ClipBridge
+
+  Created by Claude on 2026-04-01.
+  Copyright © 2026 ClipBridge. All rights reserved.
+*/
+
+// MARK: - Common
+"common.ok" = "确定";
+"common.cancel" = "取消";
+"common.delete" = "删除";
+"common.copy" = "复制";
+"common.pin" = "固定";
+"common.unpin" = "取消固定";
+"common.refresh" = "刷新";
+"common.close" = "关闭";
+"common.yes" = "是";
+"common.no" = "否";
+"common.continue" = "继续";
+"common.button.save" = "保存";
+"common.button.done" = "完成";
+
+// MARK: - App Name
+"app.name" = "ClipBridge";
+"app.tagline" = "剪贴板历史管理器";
+
+// MARK: - Restart
+"restart.title" = "需要重启应用";
+"restart.message" = "语言更改将在应用重启后生效。是否立即重启？";
+"restart.now" = "立即重启";
+"restart.later" = "稍后";
+
+// MARK: - Menu Bar
+"menu.search.placeholder" = "搜索...";
+"menu.empty.title" = "暂无剪贴板历史";
+"menu.empty.message" = "复制一些内容来开始使用";
+
+"menu.privacy.enabled" = "隐私模式已启用";
+"menu.privacy.disable" = "禁用隐私模式";
+"menu.privacy.enable" = "启用隐私模式";
+
+"menu.action.openMainWindow" = "打开主窗口";
+"menu.action.refresh" = "刷新";
+"menu.action.preferences" = "偏好设置...";
+"menu.action.checkUpdates" = "检查更新...";
+"menu.action.quit" = "退出 ClipBridge";
+
+// MARK: - Main Window
+"main.window.title" = "ClipBridge";
+
+// Search and Filter
+"main.search.placeholder" = "搜索剪贴板历史...";
+"main.search.clear" = "清除";
+
+"main.filter.allTypes" = "所有类型";
+"main.filter.allApps" = "所有应用";
+"main.filter.clearFilters" = "清除筛选";
+
+"main.contentType.text" = "文本";
+"main.contentType.image" = "图片";
+"main.contentType.url" = "链接";
+"main.contentType.email" = "邮件";
+"main.contentType.file" = "文件";
+"main.contentType.phoneNumber" = "电话";
+"main.contentType.color" = "颜色";
+"main.contentType.unknown" = "未知";
+
+"main.button.clearAll" = "全部清除";
+"main.button.clearAll.help" = "清除所有剪贴板历史（保留已固定项）";
+
+// Empty State
+"main.empty.noHistory" = "暂无剪贴板历史";
+"main.empty.noResults" = "未找到结果";
+"main.empty.getStart" = "复制一些内容来开始使用";
+
+// Detail Panel
+"main.detail.title" = "详情";
+"main.detail.content" = "内容";
+"main.detail.source" = "来源";
+"main.detail.created" = "创建时间";
+"main.detail.status" = "状态";
+"main.detail.status.pinned" = "已固定";
+"main.detail.hash" = "哈希";
+"main.detail.loadImageFailed" = "无法加载图片";
+
+// Welcome Panel
+"main.welcome.statistics" = "统计";
+"main.welcome.totalItems" = "总项目数";
+
+"main.welcome.shortcuts" = "键盘快捷键";
+"main.welcome.shortcut.showHide" = "显示/隐藏窗口";
+"main.welcome.shortcut.quickPaste" = "快速粘贴最新项";
+"main.welcome.shortcut.quickPasteItem" = "快速粘贴项目 1-9";
+"main.welcome.shortcut.clearHistory" = "清除历史";
+"main.welcome.shortcut.togglePrivacy" = "切换隐私模式";
+
+"main.welcome.tips" = "提示";
+"main.welcome.tip.clickItem" = "点击任意项目查看详情";
+"main.welcome.tip.pinImportant" = "固定重要项目以保留";
+"main.welcome.tip.useClearHistory" = "使用清除历史按钮清理";
+"main.welcome.tip.pinnedPreserved" = "清除时已固定项目会被保留";
+"main.welcome.tip.rightClickOptions" = "右键单击查看更多选项";
+
+// Context Menu
+"context.copy" = "复制";
+"context.pin" = "固定";
+"context.unpin" = "取消固定";
+"context.delete" = "删除";
+
+// Tooltips
+"tooltip.copy" = "复制";
+"tooltip.pin" = "固定";
+"tooltip.unpin" = "取消固定";
+"tooltip.delete" = "删除";
+
+// MARK: - Clear History Alert
+"clear.title" = "清除所有历史？";
+"clear.message" = "这将删除所有未固定的剪贴板项目。此操作无法撤销。";
+"clear.confirmSheet.title" = "确认删除";
+"clear.confirmSheet.message" = "将删除 %d 个项目，保留 %d 个已固定项目。";
+"clear.confirmSheet.instruction" = "输入 DELETE 以确认清除所有历史。";
+"clear.confirmSheet.typeDelete" = "输入 DELETE";
+"clear.success.title" = "成功";
+"clear.success.message" = "已从历史中清除 %d 个项目。\n保留了 %d 个已固定项目。";
+"clear.error.title" = "错误";
+"clear.error.message" = "清除历史失败。请重试。";
+
+// MARK: - Settings
+"settings.title" = "偏好设置";
+"settings.general" = "通用";
+"settings.language" = "语言";
+"settings.language.description" = "选择应用显示语言";
+"settings.about" = "关于";
+"settings.about.version" = "版本";
+
+// MARK: - Time Ago
+"time.justNow" = "刚刚";
+"time.minutesAgo" = "%dm";
+"time.hoursAgo" = "%dh";
+"time.daysAgo" = "%d天";
+
+// MARK: - Keyboard Shortcuts
+"shortcut.showHide" = "⌘⇧V";
+"shortcut.quickPaste" = "⌘⇧C";
+"shortcut.quickPasteItem" = "⌘⇧1-9";
+"shortcut.clearHistory" = "⌘⇧K";
+"shortcut.togglePrivacy" = "⌘⇧P";

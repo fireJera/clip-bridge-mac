@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "ClipBridge",
+    defaultLocalization: "zh-Hans",  // Default language: Simplified Chinese
     platforms: [
         .macOS(.v12)
     ],
@@ -24,13 +25,19 @@ let package = Package(
             path: "ClipBridge",
             exclude: ["Info.plist"],
             resources: [
-                .process("Assets.xcassets")
+                .process("Assets.xcassets"),
+                .process("Resources")
             ],
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("SwiftUI"),
                 .linkedFramework("Foundation")
             ]
+        ),
+        .testTarget(
+            name: "ClipBridgeTests",
+            dependencies: ["ClipBridge"],
+            path: "ClipBridgeTests"
         )
     ]
 )

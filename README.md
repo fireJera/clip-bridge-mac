@@ -19,12 +19,23 @@
 ## ✨ Features
 
 - 📋 **Automatic Monitoring** - Seamlessly captures everything you copy
-- 🔍 **Instant Search** - Find anything in your clipboard history
-- ⚡️ **One-Click Restore** - Quick access to your copy history
-- 🎨 **Beautiful Interface** - Native macOS design with menu bar integration
-- 🔒 **Privacy First** - All data stored locally, no network access
-- 💾 **Smart Storage** - Automatic deduplication and space management
-- 🌐 **Content Types** - Supports text, links, images, and more
+- 🔍 **Instant Search** - Full-text search across your clipboard history
+- ⚡ **Quick Access** - Menu bar dropdown with instant restore
+- 🖥️ **Main Window** - Full-featured history viewer with filters
+- ⌨️ **Global Shortcuts** - Keyboard shortcuts for power users
+  - `⌘⇧V` - Show/Hide main window
+  - `⌘⇧C` - Quick paste most recent item
+  - `⌘⇧1-9` - Quick paste items 1-9
+  - `⌘⇧K` - Clear all history (with two-step confirmation)
+  - `⌘⇧P` - Toggle privacy mode
+- 🌐 **Multi-Language Support** - Available in Simplified Chinese, English, Traditional Chinese, and Japanese
+- 🎨 **Beautiful Interface** - Native SwiftUI design with system theme support
+- 🔒 **Privacy First** - Privacy mode, excluded apps, sensitive content filtering
+- 💾 **Smart Storage** - Auto-deduplication, pinned items, configurable limits
+- 🌐 **Content Types** - Smart detection for text, URLs, images, emails, phone numbers, colors
+- 📤 **Export** - Export history to JSON or CSV
+- 🎯 **Advanced Filters** - Filter by type, source app, date range
+- 🏷️ **User Categories** - Create custom categories to organize your clipboard items (e.g., Work, Personal, Project A)
 
 ---
 
@@ -80,18 +91,86 @@ open .build/release/ClipBridge.app
 
 ### Keyboard Shortcuts
 
-Coming soon! We're working on global hotkeys for quick access.
+ClipBridge includes powerful global shortcuts for quick access:
+
+| Shortcut | Action |
+|----------|--------|
+| `⌘⇧V` | Show/Hide main window |
+| `⌘⇧C` | Quick paste most recent item |
+| `⌘⇧1` through `⌘⇧9` | Quick paste items 1-9 |
+| `⌘⇧K` | Clear all clipboard history (with confirmation) |
+| `⌘⇧P` | Toggle privacy mode |
+
+*Note: Shortcuts can be customized in Preferences*
 
 ### Managing History
 
 - **View History**: Click the ClipBridge icon in your menu bar
 - **Search**: Type in the search box to filter by content
 - **Copy Item**: Click any item to copy it to your clipboard
-- **Refresh**: Click the refresh button to reload the list
+- **Pin Items**: Right-click and select "Pin" to keep important items
+- **Delete Items**: Right-click and select "Delete" to remove items
+- **Open Main Window**: Use `⌘⇧V` or select from menu
+
+### Clearing Clipboard History
+
+ClipBridge provides multiple ways to clear your clipboard history:
+
+**From Main Window:**
+- Click the "Clear All" button in the filter bar
+- You'll see a two-step confirmation dialog:
+  1. First confirmation: "Clear All History?" - Click Continue
+  2. Second confirmation: Type "DELETE" to confirm
+- This prevents accidental deletion of your history
+
+**From Keyboard Shortcut:**
+- Press `⌘⇧K` to trigger the bulk clear flow
+- The main window will open with the confirmation dialogs
+
+**From Settings:**
+- Go to **Preferences > Privacy > Data Management**
+- Click "Clear All History" button
+- Same two-step confirmation flow applies
+
+**Important Notes:**
+- Pinned items are **always preserved** during bulk clear
+- You'll see how many items will be deleted and how many pinned items will be preserved
+- The operation cannot be undone
+- Large deletions run in the background without blocking the UI
+
+### Preferences
+
+Access preferences by clicking "Preferences..." in the menu bar:
+
+- **General**: Adjust storage limits, monitoring frequency
+- **Language**: Choose your preferred language
+  - 简体中文
+  - English
+  - 繁體中文
+  - 日本語
+- **Privacy**: Manage excluded apps, sensitive keywords, privacy mode
+- **Shortcuts**: View and customize keyboard shortcuts
+- **About**: Version info and links
+
+### Changing Language
+
+1. Open Preferences from the menu bar
+2. Select your preferred language from the Language section
+3. Click "Restart Now" to apply the language change
+4. The app will restart and display in your chosen language
+
+**Note**: The language can also be set to automatically follow your system language on first launch.
 
 ---
 
 ## ⚙️ Configuration
+
+### Settings Location
+
+All settings are stored in:
+```
+~/Library/Preferences/com.clipbridge.app.plist
+```
 
 ### Database Location
 
@@ -100,9 +179,22 @@ Your clipboard history is stored in:
 ~/Documents/ClipBridge.sqlite
 ```
 
-### Maximum Items
+**For Developers:**
+ClipBridge uses database environment isolation:
+- **Test/Debug builds:** Use `~/Documents/ClipBridge_test.sqlite`
+- **Release builds:** Use `~/Documents/ClipBridge.sqlite`
 
-ClipBridge automatically keeps up to 500 items. Older items are removed when the limit is reached (except pinned items).
+This ensures testing never affects production data. See [Database Environment Isolation](openspec/changes/add-bulk-clear-history/DATABASE_ENVIRONMENT_ISOLATION.md) for details.
+
+### Privacy Settings
+
+ClipBridge includes several privacy features:
+
+1. **Excluded Apps** - Automatically excludes password managers (1Password, LastPass, etc.)
+2. **Sensitive Content Filtering** - Blocks content with keywords like "password", "token", "api_key"
+3. **Privacy Mode** - Pause all clipboard monitoring with `⌘⇧P`
+
+Configure these in **Preferences > Privacy**.
 
 ### Disable Monitoring
 
@@ -162,6 +254,37 @@ swift build -c release
 open .build/release/ClipBridge.app
 ```
 
+### Running Tests
+
+ClipBridge uses a comprehensive test suite following Test-Driven Development (TDD) principles.
+
+```bash
+# Run all tests
+swift test
+
+# Run tests with build
+./build_app.sh --test
+
+# Run tests only (skip build)
+./build_app.sh --test-only
+```
+
+**Test Coverage:**
+- 88 unit and integration tests
+- Coverage for all core modules
+- Tests include:
+  - Database operations (CRUD, search, filtering)
+  - Clipboard monitoring and change detection
+  - Content type detection and processing
+  - Privacy controls and filtering
+  - Global shortcut management
+  - Integration tests for key workflows
+
+**Test Documentation:**
+- [TDD Workflow](openspec/changes/add-tdd-tests/docs/TDD_WORKFLOW.md)
+- [Test Naming Conventions](openspec/changes/add-tdd-tests/docs/TEST_NAMING.md)
+- [Testing Best Practices](openspec/changes/add-tdd-tests/docs/TESTING_BEST_PRACTICES.md)
+
 ### Creating a DMG
 
 ```bash
@@ -174,14 +297,24 @@ See [BUILD_GUIDE.md](BUILD_GUIDE.md) for detailed build instructions.
 
 ## 📝 Roadmap
 
-- [ ] Global hotkeys for quick access
-- [ ] Pin/favorite important items
+### Completed ✅
+- [x] Global hotkeys for quick access
+- [x] Pin/favorite important items
+- [x] Export history (JSON/CSV)
+- [x] Privacy controls and excluded apps
+- [x] Main window with advanced filters
+- [x] Sensitive content detection
+- [x] Bulk clear with two-step confirmation
+- [x] Pinned items preservation during clear
+
+### Future Plans 🚧
 - [ ] Edit clipboard content
-- [ ] Export/import history
 - [ ] Customizable themes
-- [ ] iCloud sync (optional)
+- [ ] iCloud sync (optional, encrypted)
 - [ ] Markdown preview
 - [ ] Code syntax highlighting
+- [ ] Sync across devices
+- [ ] Team/enterprise features
 
 ---
 
@@ -248,11 +381,25 @@ in the Software without restriction...
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+### Adding Translations
+
+We welcome translations for new languages! See [LOCALIZATION.md](docs/LOCALIZATION.md) for detailed instructions on:
+
+- Adding a new language
+- String key naming conventions
+- Translation best practices
+- Testing your translations
+
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
+
+**Translation Contributions:**
+- Add a new language? Follow the [Localization Guide](docs/LOCALIZATION.md)
+- Improve existing translations? Submit a PR with your updates
+- Report translation issues? Open an issue with details
 
 ---
 

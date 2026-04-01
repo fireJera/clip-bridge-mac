@@ -28,6 +28,7 @@ struct ClipboardItem: Identifiable, Codable {
     let createdAt: Date
     var isPinned: Bool
     let hash: String
+    var userCategoryIds: [UUID] // User-defined category IDs
 
     init(id: UUID = UUID(),
          contentType: ContentType,
@@ -36,7 +37,8 @@ struct ClipboardItem: Identifiable, Codable {
          sourceApp: String = "Unknown",
          createdAt: Date = Date(),
          isPinned: Bool = false,
-         hash: String) {
+         hash: String,
+         userCategoryIds: [UUID] = []) {
         self.id = id
         self.contentType = contentType
         self.content = content
@@ -45,6 +47,7 @@ struct ClipboardItem: Identifiable, Codable {
         self.createdAt = createdAt
         self.isPinned = isPinned
         self.hash = hash
+        self.userCategoryIds = userCategoryIds
     }
 }
 
@@ -69,5 +72,14 @@ struct ItemTag: Identifiable, Codable {
         self.id = id
         self.itemId = itemId
         self.tagId = tagId
+    }
+}
+
+// MARK: - User Categories Extension
+extension ClipboardItem {
+    /// Get user categories for this item
+    /// This requires fetching categories from UserCategoryManager
+    func userCategories(from allCategories: [UserCategory]) -> [UserCategory] {
+        return allCategories.filter { userCategoryIds.contains($0.id) }
     }
 }

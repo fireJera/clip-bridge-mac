@@ -14,12 +14,60 @@ class ClipboardMonitor {
     private var lastChangeCount: Int = 0
     private let pasteboard = NSPasteboard.general
     private var monitoringInterval: TimeInterval = 0.5 // 0.5 seconds
+    private weak var delegate: ClipboardMonitorDelegate?
+
+    init(delegate: ClipboardMonitorDelegate? = nil) {
+        self.delegate = delegate
+        // Register for application lifecycle notifications
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(applicationWillTerminate),
+            name: NSApplication.willTerminateNotification,
+            object: nil
+        )
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(applicationWillResignActive),
+            name: NSApplication.willResignActiveNotification,
+            object: nil
+        )
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(applicationDidBecomeActive),
+            name: NSApplication.didBecomeActiveNotification,
+            object: nil
+        )
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
 
     func startMonitoring() {
         lastChangeCount = pasteboard.changeCount
         timer = Timer(timeInterval: monitoringInterval, target: self, selector: #selector(checkForChangesTimer), userInfo: nil, repeats: true)
         RunLoop.main.add(timer!, forMode: .common)
         NSLog("[ClipBridge] ✓ Clipboard monitoring started")
+    }
+
+    @objc private func applicationWillTerminate(_ notification: Notification) {
+        NSLog("[ClipBridge] Application will terminate - stopping clipboard monitoring")
+        stopMonitoring()
+        // Save any pending state
+        DatabaseService.shared.close()
+    }
+
+    @objc private func applicationWillResignActive(_ notification: Notification) {
+        NSLog("[ClipBridge] Application will resign active")
+        // Continue monitoring in background
+    }
+
+    @objc private func applicationDidBecomeActive(_ notification: Notification) {
+        NSLog("[ClipBridge] Application became active")
+        // Optionally refresh clipboard state
+        lastChangeCount = pasteboard.changeCount
     }
 
     @objc private func checkForChangesTimer() {
@@ -50,15 +98,32 @@ class ClipboardMonitor {
     }
 
     private func handleNewContent(_ content: String) {
-        // Check for sensitive content
-        if ContentHelper.containsSensitiveKeywords(content) {
+        let sourceApp = ContentHelper.getCurrentAppName()
+
+        // Notify delegate if set
+        delegate?.clipboardDidChange(content, sourceApp: sourceApp)
+
+        // 10.2 Check if app is excluded
+        if PrivacyManager.shared.isAppExcluded(sourceApp) {
+            NSLog("[ClipBridge] ⚠️ Excluded app: \(sourceApp)")
+            return
+        }
+
+        // 10.4, 10.5, 10.6 Check privacy mode and sensitive content
+        if PrivacyManager.shared.shouldFilterContent(content) {
+            NSLog("[ClipBridge] ⚠️ Content filtered by privacy settings")
+            return
+        }
+
+        // Check size limit (10MB)
+        if ContentHelper.isContentTooLarge(content) {
+            NSLog("[ClipBridge] ⚠️ Content too large, skipping")
             return
         }
 
         let hash = ContentHelper.generateHash(for: content)
         let contentType = ContentHelper.detectContentType(for: content)
-        let preview = ContentHelper.generatePreview(for: content, maxLength: 100)
-        let sourceApp = ContentHelper.getCurrentAppName()
+        let preview = ContentHelper.generateOptimizedPreview(for: content)
 
         let item = ClipboardItem(
             contentType: contentType,
@@ -73,21 +138,46 @@ class ClipboardMonitor {
 
         if success {
             NSLog("[ClipBridge] ✓ Saved: \(preview)")
+
+            // Post notification to update UI
+            NotificationCenter.default.post(name: Notification.Name("ClipboardItemsDidChange"), object: nil)
         }
 
         _ = DatabaseService.shared.deleteOldItems(keepingMaxItems: 500)
     }
 
     private func handleNewImage(_ imageData: Data) {
-        // Check size limit (10MB)
-        if imageData.count > 10_000_000 {
+        let sourceApp = ContentHelper.getCurrentAppName()
+
+        // 10.2 Check if app is excluded
+        if PrivacyManager.shared.isAppExcluded(sourceApp) {
+            NSLog("[ClipBridge] ⚠️ Excluded app: \(sourceApp)")
             return
         }
 
-        let base64String = imageData.base64EncodedString()
+        // 10.6 Check privacy mode
+        if PrivacyManager.shared.privacyModeEnabled {
+            NSLog("[ClipBridge] ⚠️ Privacy mode enabled")
+            return
+        }
+
+        // Check size limit (10MB)
+        if ContentHelper.isImageTooLarge(imageData) {
+            NSLog("[ClipBridge] ⚠️ Image too large, skipping")
+            return
+        }
+
+        // Compress if needed (>1MB)
+        let processedImageData = ContentHelper.compressImageIfNeeded(imageData)
+
+        guard let finalImageData = processedImageData else {
+            NSLog("[ClipBridge] ⚠️ Image compression failed, skipping")
+            return
+        }
+
+        let base64String = finalImageData.base64EncodedString()
         let hash = ContentHelper.generateHash(for: base64String)
-        let preview = "Image (\(imageData.count) bytes)"
-        let sourceApp = ContentHelper.getCurrentAppName()
+        let preview = "Image (\(finalImageData.count) bytes)"
 
         let item = ClipboardItem(
             contentType: .image,
@@ -102,6 +192,9 @@ class ClipboardMonitor {
 
         if success {
             NSLog("[ClipBridge] ✓ Saved image")
+
+            // Post notification to update UI
+            NotificationCenter.default.post(name: Notification.Name("ClipboardItemsDidChange"), object: nil)
         }
 
         _ = DatabaseService.shared.deleteOldItems(keepingMaxItems: 500)

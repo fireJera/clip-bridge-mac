@@ -1,0 +1,148 @@
+/*
+  Localizable.strings (Japanese)
+  ClipBridge
+
+  Created by Claude on 2026-04-01.
+  Copyright © 2026 ClipBridge. All rights reserved.
+*/
+
+// MARK: - Common
+"common.ok" = "OK";
+"common.cancel" = "キャンセル";
+"common.delete" = "削除";
+"common.copy" = "コピー";
+"common.pin" = "ピン留め";
+"common.unpin" = "ピン留め解除";
+"common.refresh" = "更新";
+"common.close" = "閉じる";
+"common.yes" = "はい";
+"common.no" = "いいえ";
+"common.continue" = "続行";
+"common.button.save" = "保存";
+"common.button.done" = "完了";
+
+// MARK: - App Name
+"app.name" = "ClipBridge";
+"app.tagline" = "クリップボード履歴マネージャー";
+
+// MARK: - Restart
+"restart.title" = "アプリケーションの再起動が必要です";
+"restart.message" = "言語の変更は、アプリケーションの再起動後に有効になります。今すぐ再起動しますか？";
+"restart.now" = "今すぐ再起動";
+"restart.later" = "後で";
+
+// MARK: - Menu Bar
+"menu.search.placeholder" = "検索...";
+"menu.empty.title" = "クリップボード履歴はまだありません";
+"menu.empty.message" = "何かをコピーして開始してください";
+
+"menu.privacy.enabled" = "プライベートモードが有効です";
+"menu.privacy.disable" = "プライベートモードを無効にする";
+"menu.privacy.enable" = "プライベートモードを有効にする";
+
+"menu.action.openMainWindow" = "メインウィンドウを開く";
+"menu.action.refresh" = "更新";
+"menu.action.preferences" = "環境設定...";
+"menu.action.checkUpdates" = "アップデートを確認...";
+"menu.action.quit" = "ClipBridgeを終了";
+
+// MARK: - Main Window
+"main.window.title" = "ClipBridge";
+
+// Search and Filter
+"main.search.placeholder" = "クリップボード履歴を検索...";
+"main.search.clear" = "クリア";
+
+"main.filter.allTypes" = "すべてのタイプ";
+"main.filter.allApps" = "すべてのアプリ";
+"main.filter.clearFilters" = "フィルタをクリア";
+
+"main.contentType.text" = "テキスト";
+"main.contentType.image" = "画像";
+"main.contentType.url" = "URL";
+"main.contentType.email" = "メール";
+"main.contentType.file" = "ファイル";
+"main.contentType.phoneNumber" = "電話番号";
+"main.contentType.color" = "カラー";
+"main.contentType.unknown" = "不明";
+
+"main.button.clearAll" = "すべてクリア";
+"main.button.clearAll.help" = "すべてのクリップボード履歴をクリア（ピン留めされたアイテムを除く）";
+
+// Empty State
+"main.empty.noHistory" = "クリップボード履歴はありません";
+"main.empty.noResults" = "結果が見つかりません";
+"main.empty.getStart" = "何かをコピーして開始してください";
+
+// Detail Panel
+"main.detail.title" = "詳細";
+"main.detail.content" = "コンテンツ";
+"main.detail.source" = "ソース";
+"main.detail.created" = "作成日時";
+"main.detail.status" = "ステータス";
+"main.detail.status.pinned" = "ピン留め済み";
+"main.detail.hash" = "ハッシュ";
+"main.detail.loadImageFailed" = "画像を読み込めません";
+
+// Welcome Panel
+"main.welcome.statistics" = "統計";
+"main.welcome.totalItems" = "総アイテム数";
+
+"main.welcome.shortcuts" = "キーボードショートカット";
+"main.welcome.shortcut.showHide" = "ウィンドウの表示/非表示";
+"main.welcome.shortcut.quickPaste" = "最新のアイテムをクイックペースト";
+"main.welcome.shortcut.quickPasteItem" = "アイテム1-9をクイックペースト";
+"main.welcome.shortcut.clearHistory" = "履歴をクリア";
+"main.welcome.shortcut.togglePrivacy" = "プライベートモードの切り替え";
+
+"main.welcome.tips" = "ヒント";
+"main.welcome.tip.clickItem" = "アイテムをクリックして詳細を表示";
+"main.welcome.tip.pinImportant" = "重要なアイテムをピン留めして保持";
+"main.welcome.tip.useClearHistory" = "履歴をクリアボタンを使用してクリア";
+"main.welcome.tip.pinnedPreserved" = "ピン留めされたアイテムはクリア時に保持されます";
+"main.welcome.tip.rightClickOptions" = "右クリックでその他のオプションを表示";
+
+// Context Menu
+"context.copy" = "コピー";
+"context.pin" = "ピン留め";
+"context.unpin" = "ピン留め解除";
+"context.delete" = "削除";
+
+// Tooltips
+"tooltip.copy" = "コピー";
+"tooltip.pin" = "ピン留め";
+"tooltip.unpin" = "ピン留め解除";
+"tooltip.delete" = "削除";
+
+// MARK: - Clear History Alert
+"clear.title" = "すべての履歴をクリアしますか？";
+"clear.message" = "ピン留めされていないすべてのクリップボードアイテムが削除されます。この操作は元に戻せません。";
+"clear.confirmSheet.title" = "削除の確認";
+"clear.confirmSheet.message" = "%d個のアイテムが削除され、%d個のピン留めされたアイテムが保持されます。";
+"clear.confirmSheet.instruction" = "すべての履歴をクリアすることを確認するにはDELETEと入力してください。";
+"clear.confirmSheet.typeDelete" = "DELETEと入力";
+"clear.success.title" = "成功";
+"clear.success.message" = "履歴から%d個のアイテムをクリアしました。\n%d個のピン留めされたアイテムが保持されました。";
+"clear.error.title" = "エラー";
+"clear.error.message" = "履歴のクリアに失敗しました。もう一度お試しください。";
+
+// MARK: - Settings
+"settings.title" = "環境設定";
+"settings.general" = "一般";
+"settings.language" = "言語";
+"settings.language.description" = "アプリの表示言語を選択";
+"settings.about" = "について";
+"settings.about.version" = "バージョン";
+
+// MARK: - Time Ago
+"time.justNow" = "たった今";
+"time.minutesAgo" = "%d分";
+"time.hoursAgo" = "%d時間";
+"time.daysAgo" = "%d日";
+
+// MARK: - Keyboard Shortcuts
+"shortcut.showHide" = "⌘⇧V";
+"shortcut.quickPaste" = "⌘⇧C";
+"shortcut.quickPasteItem" = "⌘⇧1-9";
+"shortcut.clearHistory" = "⌘⇧K";
+"shortcut.togglePrivacy" = "⌘⇧P";

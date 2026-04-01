@@ -1,0 +1,148 @@
+/*
+  Localizable.strings (Traditional Chinese)
+  ClipBridge
+
+  Created by Claude on 2026-04-01.
+  Copyright © 2026 ClipBridge. All rights reserved.
+*/
+
+// MARK: - Common
+"common.ok" = "確定";
+"common.cancel" = "取消";
+"common.delete" = "刪除";
+"common.copy" = "複製";
+"common.pin" = "固定";
+"common.unpin" = "取消固定";
+"common.refresh" = "重新整理";
+"common.close" = "關閉";
+"common.yes" = "是";
+"common.no" = "否";
+"common.continue" = "繼續";
+"common.button.save" = "儲存";
+"common.button.done" = "完成";
+
+// MARK: - App Name
+"app.name" = "ClipBridge";
+"app.tagline" = "剪貼簿歷程記錄管理器";
+
+// MARK: - Restart
+"restart.title" = "需要重新啟動應用程式";
+"restart.message" = "語言變更將在應用程式重新啟動後生效。是否立即重新啟動？";
+"restart.now" = "立即重新啟動";
+"restart.later" = "稍後";
+
+// MARK: - Menu Bar
+"menu.search.placeholder" = "搜尋...";
+"menu.empty.title" = "暫無剪貼簿歷程";
+"menu.empty.message" = "複製一些內容來開始使用";
+
+"menu.privacy.enabled" = "隱私模式已啟用";
+"menu.privacy.disable" = "停用隱私模式";
+"menu.privacy.enable" = "啟用隱私模式";
+
+"menu.action.openMainWindow" = "開啟主視窗";
+"menu.action.refresh" = "重新整理";
+"menu.action.preferences" = "偏好設定...";
+"menu.action.checkUpdates" = "檢查更新...";
+"menu.action.quit" = "結束 ClipBridge";
+
+// MARK: - Main Window
+"main.window.title" = "ClipBridge";
+
+// Search and Filter
+"main.search.placeholder" = "搜尋剪貼簿歷程...";
+"main.search.clear" = "清除";
+
+"main.filter.allTypes" = "所有類型";
+"main.filter.allApps" = "所有應用程式";
+"main.filter.clearFilters" = "清除篩選";
+
+"main.contentType.text" = "文字";
+"main.contentType.image" = "圖片";
+"main.contentType.url" = "連結";
+"main.contentType.email" = "電子郵件";
+"main.contentType.file" = "檔案";
+"main.contentType.phoneNumber" = "電話";
+"main.contentType.color" = "顏色";
+"main.contentType.unknown" = "未知";
+
+"main.button.clearAll" = "全部清除";
+"main.button.clearAll.help" = "清除所有剪貼簿歷程（保留已固定項目）";
+
+// Empty State
+"main.empty.noHistory" = "暫無剪貼簿歷程";
+"main.empty.noResults" = "未找到結果";
+"main.empty.getStart" = "複製一些內容來開始使用";
+
+// Detail Panel
+"main.detail.title" = "詳細資訊";
+"main.detail.content" = "內容";
+"main.detail.source" = "來源";
+"main.detail.created" = "建立時間";
+"main.detail.status" = "狀態";
+"main.detail.status.pinned" = "已固定";
+"main.detail.hash" = "雜湊值";
+"main.detail.loadImageFailed" = "無法載入圖片";
+
+// Welcome Panel
+"main.welcome.statistics" = "統計";
+"main.welcome.totalItems" = "總項目數";
+
+"main.welcome.shortcuts" = "鍵盤快捷鍵";
+"main.welcome.shortcut.showHide" = "顯示/隱藏視窗";
+"main.welcome.shortcut.quickPaste" = "快速貼上最新項目";
+"main.welcome.shortcut.quickPasteItem" = "快速貼上項目 1-9";
+"main.welcome.shortcut.clearHistory" = "清除歷程";
+"main.welcome.shortcut.togglePrivacy" = "切換隱私模式";
+
+"main.welcome.tips" = "提示";
+"main.welcome.tip.clickItem" = "點擊任意項目查看詳細資訊";
+"main.welcome.tip.pinImportant" = "固定重要項目以保留";
+"main.welcome.tip.useClearHistory" = "使用清除歷程按鈕清理";
+"main.welcome.tip.pinnedPreserved" = "清除時已固定項目會被保留";
+"main.welcome.tip.rightClickOptions" = "右鍵點擊查看更多選項";
+
+// Context Menu
+"context.copy" = "複製";
+"context.pin" = "固定";
+"context.unpin" = "取消固定";
+"context.delete" = "刪除";
+
+// Tooltips
+"tooltip.copy" = "複製";
+"tooltip.pin" = "固定";
+"tooltip.unpin" = "取消固定";
+"tooltip.delete" = "刪除";
+
+// MARK: - Clear History Alert
+"clear.title" = "清除所有歷程？";
+"clear.message" = "這將刪除所有未固定的剪貼簿項目。此操作無法復原。";
+"clear.confirmSheet.title" = "確認刪除";
+"clear.confirmSheet.message" = "將刪除 %d 個項目，保留 %d 個已固定項目。";
+"clear.confirmSheet.instruction" = "輸入 DELETE 以確認清除所有歷程。";
+"clear.confirmSheet.typeDelete" = "輸入 DELETE";
+"clear.success.title" = "成功";
+"clear.success.message" = "已從歷程中清除 %d 個項目。\n保留了 %d 個已固定項目。";
+"clear.error.title" = "錯誤";
+"clear.error.message" = "清除歷程失敗。請重試。";
+
+// MARK: - Settings
+"settings.title" = "偏好設定";
+"settings.general" = "一般";
+"settings.language" = "語言";
+"settings.language.description" = "選擇應用程式顯示語言";
+"settings.about" = "關於";
+"settings.about.version" = "版本";
+
+// MARK: - Time Ago
+"time.justNow" = "剛剛";
+"time.minutesAgo" = "%d分鐘";
+"time.hoursAgo" = "%d小時";
+"time.daysAgo" = "%d天";
+
+// MARK: - Keyboard Shortcuts
+"shortcut.showHide" = "⌘⇧V";
+"shortcut.quickPaste" = "⌘⇧C";
+"shortcut.quickPasteItem" = "⌘⇧1-9";
+"shortcut.clearHistory" = "⌘⇧K";
+"shortcut.togglePrivacy" = "⌘⇧P";

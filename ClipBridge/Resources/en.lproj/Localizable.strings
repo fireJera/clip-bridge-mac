@@ -1,0 +1,148 @@
+/*
+  Localizable.strings (English)
+  ClipBridge
+
+  Created by Claude on 2026-04-01.
+  Copyright © 2026 ClipBridge. All rights reserved.
+*/
+
+// MARK: - Common
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.delete" = "Delete";
+"common.copy" = "Copy";
+"common.pin" = "Pin";
+"common.unpin" = "Unpin";
+"common.refresh" = "Refresh";
+"common.close" = "Close";
+"common.yes" = "Yes";
+"common.no" = "No";
+"common.continue" = "Continue";
+"common.button.save" = "Save";
+"common.button.done" = "Done";
+
+// MARK: - App Name
+"app.name" = "ClipBridge";
+"app.tagline" = "Clipboard History Manager";
+
+// MARK: - Restart
+"restart.title" = "Application Restart Required";
+"restart.message" = "The language change will take effect after restarting the application. Restart now?";
+"restart.now" = "Restart Now";
+"restart.later" = "Later";
+
+// MARK: - Menu Bar
+"menu.search.placeholder" = "Search...";
+"menu.empty.title" = "No clipboard history yet";
+"menu.empty.message" = "Copy something to get started";
+
+"menu.privacy.enabled" = "Privacy mode is enabled";
+"menu.privacy.disable" = "Disable privacy mode";
+"menu.privacy.enable" = "Enable privacy mode";
+
+"menu.action.openMainWindow" = "Open Main Window";
+"menu.action.refresh" = "Refresh";
+"menu.action.preferences" = "Preferences...";
+"menu.action.checkUpdates" = "Check for Updates...";
+"menu.action.quit" = "Quit ClipBridge";
+
+// MARK: - Main Window
+"main.window.title" = "ClipBridge";
+
+// Search and Filter
+"main.search.placeholder" = "Search clipboard history...";
+"main.search.clear" = "Clear";
+
+"main.filter.allTypes" = "All Types";
+"main.filter.allApps" = "All Apps";
+"main.filter.clearFilters" = "Clear Filters";
+
+"main.contentType.text" = "Text";
+"main.contentType.image" = "Image";
+"main.contentType.url" = "URL";
+"main.contentType.email" = "Email";
+"main.contentType.file" = "File";
+"main.contentType.phoneNumber" = "Phone";
+"main.contentType.color" = "Color";
+"main.contentType.unknown" = "Unknown";
+
+"main.button.clearAll" = "Clear All";
+"main.button.clearAll.help" = "Clear all clipboard history (except pinned items)";
+
+// Empty State
+"main.empty.noHistory" = "No clipboard history";
+"main.empty.noResults" = "No results found";
+"main.empty.getStart" = "Copy something to get started";
+
+// Detail Panel
+"main.detail.title" = "Details";
+"main.detail.content" = "Content";
+"main.detail.source" = "Source";
+"main.detail.created" = "Created";
+"main.detail.status" = "Status";
+"main.detail.status.pinned" = "Pinned";
+"main.detail.hash" = "Hash";
+"main.detail.loadImageFailed" = "Unable to load image";
+
+// Welcome Panel
+"main.welcome.statistics" = "Statistics";
+"main.welcome.totalItems" = "Total Items";
+
+"main.welcome.shortcuts" = "Keyboard Shortcuts";
+"main.welcome.shortcut.showHide" = "Show/Hide Window";
+"main.welcome.shortcut.quickPaste" = "Quick Paste Latest";
+"main.welcome.shortcut.quickPasteItem" = "Quick Paste Item 1-9";
+"main.welcome.shortcut.clearHistory" = "Clear History";
+"main.welcome.shortcut.togglePrivacy" = "Toggle Privacy Mode";
+
+"main.welcome.tips" = "Tips";
+"main.welcome.tip.clickItem" = "Click on any item to view details";
+"main.welcome.tip.pinImportant" = "Pin important items to keep them";
+"main.welcome.tip.useClearHistory" = "Use Clear History button to clean up";
+"main.welcome.tip.pinnedPreserved" = "Pinned items are preserved during clear";
+"main.welcome.tip.rightClickOptions" = "Right-click for more options";
+
+// Context Menu
+"context.copy" = "Copy";
+"context.pin" = "Pin";
+"context.unpin" = "Unpin";
+"context.delete" = "Delete";
+
+// Tooltips
+"tooltip.copy" = "Copy";
+"tooltip.pin" = "Pin";
+"tooltip.unpin" = "Unpin";
+"tooltip.delete" = "Delete";
+
+// MARK: - Clear History Alert
+"clear.title" = "Clear All History?";
+"clear.message" = "This will delete all unpinned clipboard items. This action cannot be undone.";
+"clear.confirmSheet.title" = "Confirm Deletion";
+"clear.confirmSheet.message" = "%d items will be deleted, %d pinned items will be preserved.";
+"clear.confirmSheet.instruction" = "Type DELETE to confirm you want to clear all history.";
+"clear.confirmSheet.typeDelete" = "Type DELETE";
+"clear.success.title" = "Success";
+"clear.success.message" = "Cleared %d items from history.\n%d pinned items preserved.";
+"clear.error.title" = "Error";
+"clear.error.message" = "Failed to clear history. Please try again.";
+
+// MARK: - Settings
+"settings.title" = "Preferences";
+"settings.general" = "General";
+"settings.language" = "Language";
+"settings.language.description" = "Choose the display language for the app";
+"settings.about" = "About";
+"settings.about.version" = "Version";
+
+// MARK: - Time Ago
+"time.justNow" = "Just now";
+"time.minutesAgo" = "%dm";
+"time.hoursAgo" = "%dh";
+"time.daysAgo" = "%dd";
+
+// MARK: - Keyboard Shortcuts
+"shortcut.showHide" = "⌘⇧V";
+"shortcut.quickPaste" = "⌘⇧C";
+"shortcut.quickPasteItem" = "⌘⇧1-9";
+"shortcut.clearHistory" = "⌘⇧K";
+"shortcut.togglePrivacy" = "⌘⇧P";
